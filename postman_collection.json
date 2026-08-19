@@ -1,0 +1,150 @@
+{
+  "info": {
+    "name": "CRUD JWT + Bcrypt + Sequelize",
+    "description": "Colección para probar el CRUD de usuarios, datos complementarios y descarga de PDF, con autenticación JWT y bcrypt.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Registrar usuario",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"paterno\": \"Perez\",\n  \"materno\": \"Gomez\",\n  \"nombres\": \"Juan Carlos\",\n  \"ci\": \"12345678\",\n  \"telefono\": \"77712345\",\n  \"correo\": \"juan@example.com\",\n  \"password\": \"MiClave123\",\n  \"rol\": \"admin\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/api/auth/register", "host": ["{{base_url}}"], "path": ["api", "auth", "register"] }
+      }
+    },
+    {
+      "name": "2. Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const data = pm.response.json();",
+              "if (data.token) { pm.collectionVariables.set('token', data.token); }"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"correo\": \"juan@example.com\",\n  \"password\": \"MiClave123\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/api/auth/login", "host": ["{{base_url}}"], "path": ["api", "auth", "login"] }
+      }
+    },
+    {
+      "name": "3. Dashboard (protegido)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{base_url}}/api/dashboard", "host": ["{{base_url}}"], "path": ["api", "dashboard"] }
+      }
+    },
+    {
+      "name": "4. Listar usuarios",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{base_url}}/api/users", "host": ["{{base_url}}"], "path": ["api", "users"] }
+      }
+    },
+    {
+      "name": "5. Obtener usuario por ID (incluye complementarios si existen)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{base_url}}/api/users/1", "host": ["{{base_url}}"], "path": ["api", "users", "1"] }
+      }
+    },
+    {
+      "name": "6. Actualizar usuario",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"telefono\": \"77999999\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/api/users/1", "host": ["{{base_url}}"], "path": ["api", "users", "1"] }
+      }
+    },
+    {
+      "name": "7. Crear datos complementarios",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"edad\": 30,\n  \"ci\": \"12345678\",\n  \"direccion\": \"Av. Siempre Viva 123\",\n  \"departamento\": \"La Paz\",\n  \"municipio\": \"La Paz\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/api/complementarios/1", "host": ["{{base_url}}"], "path": ["api", "complementarios", "1"] }
+      }
+    },
+    {
+      "name": "8. Obtener datos complementarios",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{base_url}}/api/complementarios/1", "host": ["{{base_url}}"], "path": ["api", "complementarios", "1"] }
+      }
+    },
+    {
+      "name": "9. Actualizar datos complementarios (upsert)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"edad\": 31,\n  \"ci\": \"12345678\",\n  \"direccion\": \"Calle Nueva 456\",\n  \"departamento\": \"La Paz\",\n  \"municipio\": \"El Alto\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/api/complementarios/1", "host": ["{{base_url}}"], "path": ["api", "complementarios", "1"] }
+      }
+    },
+    {
+      "name": "10. Eliminar datos complementarios",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{base_url}}/api/complementarios/1", "host": ["{{base_url}}"], "path": ["api", "complementarios", "1"] }
+      }
+    },
+    {
+      "name": "11. Descargar PDF del usuario (datos + complementarios)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{base_url}}/api/users/1/pdf", "host": ["{{base_url}}"], "path": ["api", "users", "1", "pdf"] }
+      }
+    },
+    {
+      "name": "12. Eliminar usuario (solo admin, borra complementarios en cascada)",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{base_url}}/api/users/1", "host": ["{{base_url}}"], "path": ["api", "users", "1"] }
+      }
+    }
+  ]
+}

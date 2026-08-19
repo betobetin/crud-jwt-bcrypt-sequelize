@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro | CRUD JWT + bcrypt</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="login-page">
+  <main class="auth-card wide">
+    <section class="brand">
+      <div class="brand-icon">👤</div>
+      <h1>Crear cuenta</h1>
+      <p>Registro de usuario</p>
+    </section>
+
+    <div id="mensaje" class="message hidden"></div>
+
+    <form id="registroForm" class="grid-form">
+      <label>Apellido paterno
+        <input id="paterno" required>
+      </label>
+      <label>Apellido materno
+        <input id="materno" required>
+      </label>
+      <label>Nombres
+        <input id="nombres" required>
+      </label>
+      <label>C.I.
+        <input id="ci" required>
+      </label>
+      <label>Teléfono
+        <input id="telefono" required>
+      </label>
+      <label>Correo electrónico
+        <input id="correo" type="email" required>
+      </label>
+      <label>Contraseña
+        <input id="password" type="password" minlength="6" required>
+      </label>
+      <label>Rol
+        <select id="rol">
+          <option value="user">Usuario</option>
+          <option value="admin">Administrador</option>
+        </select>
+      </label>
+      <button class="btn primary full" type="submit">Registrarse</button>
+    </form>
+
+    <p class="switch">¿Ya tienes una cuenta?
+      <a href="/">Iniciar sesión</a>
+    </p>
+  </main>
+  <script src="/js/registro.js"></script>
+</body>
+</html>

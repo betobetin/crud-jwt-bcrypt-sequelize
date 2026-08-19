@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD JWT + bcrypt</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="login-page">
+  <main class="auth-card">
+    <section class="brand">
+      <div class="brand-icon">🔐</div>
+      <h1>CRUD JWT + bcrypt</h1>
+      <p>Sistema de gestión de usuarios</p>
+    </section>
+
+    <div id="mensaje" class="message hidden"></div>
+
+    <form id="loginForm">
+      <label>Correo electrónico
+        <input id="correo" type="email" required autocomplete="email">
+      </label>
+      <label>Contraseña
+        <input id="password" type="password" required autocomplete="current-password">
+      </label>
+      <button class="btn primary" type="submit">Ingresar</button>
+    </form>
+
+    <p class="switch">¿No tienes una cuenta?
+      <a href="/registro.html">Registrarse</a>
+    </p>
+  </main>
+  <script src="/js/login.js"></script>
+</body>
+</html>

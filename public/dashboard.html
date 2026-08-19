@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | CRUD JWT + bcrypt</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-brand">🔐 <span>CRUD JWT</span></div>
+      <nav>
+        <button class="nav-item active" data-section="dashboard">📊 Dashboard</button>
+        <button class="nav-item" data-section="usuarios">👥 Usuarios</button>
+      </nav>
+      <button id="logoutBtn" class="logout">🚪 Cerrar sesión</button>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="welcome">Cargando...</p>
+        </div>
+        <div id="userBadge" class="user-badge"></div>
+      </header>
+
+      <div id="mensaje" class="message hidden"></div>
+
+      <section id="dashboardSection" class="section">
+        <div class="cards">
+          <article class="stat-card"><span>👥</span><div><small>Usuarios</small><strong id="totalUsuarios">-</strong></div></article>
+          <article class="stat-card"><span>🔑</span><div><small>Rol</small><strong id="rolUsuario">-</strong></div></article>
+          <article class="stat-card"><span>✉️</span><div><small>Correo</small><strong id="correoUsuario">-</strong></div></article>
+        </div>
+        <div class="panel">
+          <h2>Bienvenido al sistema</h2>
+          <p>Utiliza el menú <b>Usuarios</b> para consultar y administrar los registros permitidos por tu API.</p>
+        </div>
+      </section>
+
+      <section id="usuariosSection" class="section hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <div><h2>Gestión de usuarios</h2><p>Consulta, actualiza y elimina usuarios.</p></div>
+            <button id="refreshBtn" class="btn secondary">↻ Actualizar</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Nombre</th><th>C.I.</th><th>Teléfono</th><th>Correo</th><th>Rol</th><th>Acciones</th></tr></thead>
+              <tbody id="usuariosBody"><tr><td colspan="7">Cargando...</td></tr></tbody>
+              <!-- El colspan queda en 7 porque las acciones (Editar/Complementarios/PDF/Eliminar) siguen en una sola columna -->
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <button class="close" id="closeModal">×</button>
+      <h2>Editar usuario</h2>
+      <form id="editarForm" class="grid-form">
+        <input type="hidden" id="editId">
+        <label>Apellido paterno<input id="editPaterno" required></label>
+        <label>Apellido materno<input id="editMaterno" required></label>
+        <label>Nombres<input id="editNombres" required></label>
+        <label>C.I.<input id="editCi" required></label>
+        <label>Teléfono<input id="editTelefono" required></label>
+        <label>Correo<input id="editCorreo" type="email" required></label>
+        <label>Rol<select id="editRol"><option value="user">Usuario</option><option value="admin">Administrador</option></select></label>
+        <label>Nueva contraseña<input id="editPassword" type="password" placeholder="Dejar vacío para conservar"></label>
+        <button class="btn primary full" type="submit">Guardar cambios</button>
+      </form>
+    </div>
+  </div>
+  <div id="modalComplementarios" class="modal hidden">
+    <div class="modal-card">
+      <button class="close" id="closeModalComplementarios">×</button>
+      <h2>Datos complementarios</h2>
+      <p id="compUsuarioLabel" style="color:#687386;margin-top:-8px"></p>
+      <form id="complementariosForm" class="grid-form">
+        <input type="hidden" id="compUsuarioId">
+        <label>Edad<input id="compEdad" type="number" min="0" max="120" required></label>
+        <label>C.I.<input id="compCi" required></label>
+        <label>Dirección<input id="compDireccion" required></label>
+        <label>Departamento<input id="compDepartamento" required></label>
+        <label>Municipio<input id="compMunicipio" required></label>
+        <button class="btn primary full" type="submit">Guardar datos complementarios</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
